@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NHCE Library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-strong: #22d3ee;
+      --text: #e5e7eb;
+      --text-soft: #9ca3af;
+      --danger: #f97373;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.8);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #020617);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1200px;
+      margin: 24px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #020617;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    header {
+      padding: 20px 24px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(
+        120deg,
+        rgba(56, 189, 248, 0.25),
+        rgba(15, 23, 42, 0.95)
+      );
+    }
+
+    .branding {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 30% 0, #e0f2fe, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #0f172a;
+      font-size: 18px;
+    }
+
+    .branding-text h1 {
+      font-size: 26px;
+      margin: 0;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e5f3ff;
+    }
+
+    .branding-text p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .role-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .role-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+    }
+
+    .role-chip span {
+      font-weight: 600;
+    }
+
+    .main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      background: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 0.98),
+        rgba(15, 23, 42, 0.95)
+      );
+    }
+
+    /* Sidebar */
+
+    .sidebar {
+      border-right: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 16px 14px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #020617;
+    }
+
+    .sidebar-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--text-soft);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background 0.12s ease, opacity 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #020617;
+      box-shadow: 0 10px 22px rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.12);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.8);
+    }
+
+    .btn-small {
+      padding: 7px 11px;
+      font-size: 11px;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: none;
+    }
+
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .folder-tree {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      border-radius: 14px;
+      background: #020617;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+    }
+
+    .tree-list {
+      list-style: none;
+      margin: 0;
+      padding: 10px 8px 12px 10px;
+      font-size: 13px;
+    }
+
+    .tree-item {
+      padding: 5px 9px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text-soft);
+      margin-bottom: 3px;
+      transition: background 0.12s ease, color 0.12s ease, transform 0.12s ease;
+    }
+
+    .tree-item:hover {
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text);
+      transform: translateX(2px);
+    }
+
+    .tree-item.active {
+      background: var(--accent-soft);
+      color: #e0f2fe;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+    }
+
+    .tree-item .icon {
+      font-size: 15px;
+    }
+
+    .tree-children {
+      list-style: none;
+      margin: 3px 0 0 18px;
+      padding-left: 10px;
+      border-left: 1px dashed rgba(148, 163, 184, 0.4);
+    }
+
+    /* Main content */
+
+    .content {
+      padding: 16px 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .hero-banner {
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      background: radial-gradient(circle at top left, #1d4ed8, transparent 60%),
+        rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+    }
+
+    .hero-main-text {
+      font-size: clamp(26px, 4vw, 30px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+    }
+
+    .hero-subline {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #cbd5f5;
+      max-width: 440px;
+    }
+
+    .hero-tagline {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+    }
+
+    .hero-tagline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.9);
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .path-display {
+      font-size: 12px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .path-display span {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-panel {
+      flex: 1;
+      min-height: 180px;
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      overflow: hidden;
+    }
+
+    .grid-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .grid-header-title {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid-header-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--accent-strong);
+    }
+
+    .grid-empty {
+      padding: 22px 10px;
+      font-size: 13px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    .grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .card {
+      border-radius: 14px;
+      padding: 10px 9px;
+      background: #020617;
+      border: 1px solid rgba(51, 65, 85, 0.9);
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.9);
+      border-color: rgba(56, 189, 248, 0.8);
+    }
+
+    .card.highlight {
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 1);
+      transform: scale(1.02);
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #e5f3ff;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .card-title .icon {
+      font-size: 16px;
+    }
+
+    .share-btn {
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      color: var(--accent-strong);
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .share-btn:hover {
+      text-decoration: underline;
+    }
+
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Role overlay */
+
+    .role-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .role-card {
+      width: min(420px, 100%);
+      padding: 22px 22px 18px;
+      border-radius: 24px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .role-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: #e0f2fe;
+    }
+
+    .role-subtitle {
+      font-size: 13px;
+      color: #cbd5f5;
+      margin-bottom: 14px;
+    }
+
+    .role-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .role-buttons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .password-row {
+      display: none;
+      margin-top: 6px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .password-row.active {
+      display: flex;
+    }
+
+    .password-row input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 8px 11px;
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .password-row input::placeholder {
+      color: rgba(148, 163, 184, 0.7);
+    }
+
+    .error-text {
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--danger);
+      min-height: 14px;
+    }
+
+    /* Scrollbars */
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.6);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 880px) {
+      .app-shell {
+        margin: 14px;
+      }
+
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      }
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 14px 14px 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .content {
+        padding: 14px;
+      }
+
+      .hero-main-text {
+        letter-spacing: 0.12em;
+      }
+
+      .grid-list {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="branding">
+        <div class="logo-badge">NH</div>
+        <div class="branding-text">
+          <h1>WELCOME TO NHCE LIBRARY</h1>
+          <p>Digital shelves for smart learners.</p>
+        </div>
+      </div>
+      <div class="role-chip">
+        <div class="role-dot" id="role-dot"></div>
+        <span id="role-label">Select role</span>
+      </div>
+    </header>
+
+    <div class="main">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-title">Folders</div>
+        <div class="sidebar-actions">
+          <button class="btn btn-primary btn-small" id="btn-new-folder">
+            ✚ New Folder
+          </button>
+        </div>
+        <div class="folder-tree">
+          <ul class="tree-list" id="tree-root">
+            <!-- Tree rendered by JS -->
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <section class="content">
+        <div class="hero-banner">
+          <div class="hero-main-text">
+            WELCOME TO NHCE LIBRARY
+          </div>
+          <div class="hero-subline">
+            Organize your subjects into folders and subfolders, store PDFs, PPTs,
+            DOCs & images, and let students browse everything safely.
+          </div>
+          <div class="hero-tagline">
+            <div class="hero-tagline-dot"></div>
+            <span>LIBRARIAN CONTROL • STUDENT ACCESS</span>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="path-display" id="path-display">
+            📂 <span>/</span>
+          </div>
+          <div class="toolbar-buttons">
+            <button class="btn btn-ghost btn-small" id="btn-add-file">
+              ⬆ Add File
+            </button>
+            <button class="btn btn-ghost btn-small" id="btn-add-link">
+              🔗 Add Link
+            </button>
+            <button class="btn btn-ghost btn-small" id="btn-rename-folder">
+              ✎ Rename Folder
+            </button>
+            <button class="btn btn-danger btn-small" id="btn-delete-folder">
+              🗑 Delete Folder
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-panel">
+          <div class="grid-header">
+            <div class="grid-header-title">
+              <span>Current Folder Contents</span>
+              <span class="grid-header-badge" id="grid-badge">0 items</span>
+            </div>
+            <div style="font-size: 11px; color: var(--text-soft);">
+              Student mode is read-only. Librarian can fully edit.
+            </div>
+          </div>
+          <div id="grid-body">
+            <!-- Folder/file cards rendered by JS -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Role selection overlay -->
+    <div class="role-overlay" id="role-overlay">
+      <div class="role-card">
+        <div class="role-title">Choose Your Role</div>
+        <div class="role-subtitle">
+          Are you the librarian managing the shelves or a student exploring the
+          collection?
+        </div>
+
+        <div class="role-buttons">
+          <div class="role-buttons-row">
+            <button class="btn btn-primary" id="choose-librarian">
+              I am the Librarian
+            </button>
+            <button class="btn btn-ghost" id="choose-student">
+              I am a Student
+            </button>
+          </div>
+          <div class="password-row" id="password-row">
+            <input
+              type="password"
+              id="password-input"
+              placeholder="Enter librarian password"
+            />
+            <button class="btn btn-primary btn-small" id="confirm-password">
+              Unlock
+            </button>
+          </div>
+          <div class="error-text" id="password-error"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- hidden file input for local uploads -->
+  <input type="file" id="file-input" multiple style="display:none" />
+
+  <script>
+    const ROLE = {
+      NONE: "none",
+      LIBRARIAN: "librarian",
+      STUDENT: "student",
+    };
+
+    let currentRole = ROLE.NONE;
+
+    let idCounter = 1;
+    const createFolder = (name) => ({
+      id: "f_" + idCounter++,
+      name,
+      type: "folder",
+      children: [],
+    });
+
+    const createFile = (name, fileType, isLocal = false, blobUrl = null) => ({
+      id: "file_" + idCounter++,
+      name,
+      type: "file",
+      fileType,
+      isLocal,
+      blobUrl,
+    });
+
+    const createLink = (name, url) => ({
+      id: "link_" + idCounter++,
+      name,
+      type: "link",
+      url,
+    });
+
+    let rootFolder = createFolder("Root");
+    let currentFolderId = rootFolder.id;
+
+    const STORAGE_KEY = "nhceLibraryState_v1";
+
+    function saveState() {
+      const state = {
+        rootFolder,
+        currentFolderId,
+        idCounter,
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Could not save state:", e);
+      }
+    }
+
+    function sanitizeLoadedTree(node) {
+      if (!node) return;
+      if (node.type === "file") {
+        // Old blob URLs are invalid after refresh; clear them
+        if (node.isLocal) node.blobUrl = null;
+      }
+      if (node.children && Array.isArray(node.children)) {
+        node.children.forEach(sanitizeLoadedTree);
+      }
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      try {
+        const state = JSON.parse(raw);
+        if (!state || !state.rootFolder) return false;
+        rootFolder = state.rootFolder;
+        currentFolderId = state.currentFolderId || rootFolder.id;
+        idCounter = state.idCounter || 1;
+        sanitizeLoadedTree(rootFolder);
+        return true;
+      } catch (e) {
+        console.warn("Could not load state:", e);
+        return false;
+      }
+    }
+
+    function findFolderById(folder, id) {
+      if (folder.id === id) return folder;
+      for (const child of folder.children || []) {
+        if (child.type === "folder") {
+          const found = findFolderById(child, id);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function findParentOfFolder(folder, id) {
+      for (const child of folder.children || []) {
+        if (child.id === id) return folder;
+        if (child.type === "folder") {
+          const found = findParentOfFolder(child, id);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function findItemAndParent(folder, id, parent = null) {
+      if (folder.id === id) {
+        return { item: folder, parent };
+      }
+      for (const child of folder.children || []) {
+        if (child.id === id) return { item: child, parent: folder };
+        if (child.type === "folder") {
+          const found = findItemAndParent(child, id, folder);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function computePath(folderId) {
+      const path = [];
+      function dfs(node, targetId, stack) {
+        stack.push(node.name);
+        if (node.id === targetId) {
+          path.push(...stack);
+          return true;
+        }
+        for (const child of node.children || []) {
+          if (child.type === "folder") {
+            const found = dfs(child, targetId, stack);
+            if (found) return true;
+          }
+        }
+        stack.pop();
+        return false;
+      }
+      dfs(rootFolder, folderId, []);
+      return "/" + path.join(" / ");
+    }
+
+    function updateRoleUI() {
+      const label = document.getElementById("role-label");
+      const dot = document.getElementById("role-dot");
+      const isLibrarian = currentRole === ROLE.LIBRARIAN;
+
+      if (currentRole === ROLE.LIBRARIAN) {
+        label.textContent = "Librarian (edit mode)";
+        dot.style.background = "#4ade80";
+        dot.style.boxShadow = "0 0 14px rgba(74,222,128,0.95)";
+      } else if (currentRole === ROLE.STUDENT) {
+        label.textContent = "Student (read only)";
+        dot.style.background = "#facc15";
+        dot.style.boxShadow = "0 0 14px rgba(250,204,21,0.95)";
+      } else {
+        label.textContent = "Select role";
+        dot.style.background = "#38bdf8";
+        dot.style.boxShadow = "0 0 12px rgba(56,189,248,0.9)";
+      }
+
+      const editButtons = [
+        "btn-new-folder",
+        "btn-add-file",
+        "btn-add-link",
+        "btn-rename-folder",
+        "btn-delete-folder",
+      ];
+      editButtons.forEach((id) => {
+        const btn = document.getElementById(id);
+        btn.disabled = !isLibrarian;
+      });
+    }
+
+    function renderTree() {
+      const container = document.getElementById("tree-root");
+      container.innerHTML = "";
+
+      function renderNode(folder, parentUl) {
+        const item = document.createElement("li");
+        const div = document.createElement("div");
+        div.className =
+          "tree-item" + (folder.id === currentFolderId ? " active" : "");
+        div.dataset.id = folder.id;
+        div.innerHTML = `<span class="icon">📁</span><span>${folder.name}</span>`;
+        item.appendChild(div);
+        parentUl.appendChild(item);
+
+        const childrenFolders = (folder.children || []).filter(
+          (c) => c.type === "folder"
+        );
+        if (childrenFolders.length) {
+          const childUl = document.createElement("ul");
+          childUl.className = "tree-children";
+          item.appendChild(childUl);
+          childrenFolders.forEach((child) => renderNode(child, childUl));
+        }
+      }
+
+      renderNode(rootFolder, container);
+    }
+
+    function renderGrid() {
+      const folder = findFolderById(rootFolder, currentFolderId);
+      const gridBody = document.getElementById("grid-body");
+      const badge = document.getElementById("grid-badge");
+      const pathDisplaySpan =
+        document.getElementById("path-display").querySelector("span");
+
+      if (!folder) return;
+      const items = folder.children || [];
+      badge.textContent = `${items.length} item${items.length !== 1 ? "s" : ""}`;
+      pathDisplaySpan.textContent = computePath(currentFolderId);
+
+      if (!items.length) {
+        gridBody.innerHTML =
+          '<div class="grid-empty">This folder is empty. Librarian can add folders, files, and links here.</div>';
+        return;
+      }
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "grid-list";
+
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.id = item.id;
+        card.dataset.type = item.type;
+        card.id = "item-" + item.id;
+
+        if (item.type === "folder") {
+          card.innerHTML = `
+            <div class="card-header-row">
+              <div class="card-title">
+                <span class="icon">📁</span>
+                <span title="${item.name}">${item.name}</span>
+              </div>
+              <button class="share-btn" data-id="${item.id}" data-kind="folder">Share</button>
+            </div>
+            <div class="card-meta">
+              <span>${(item.children || []).length} items</span>
+              <span class="tag-pill">Folder</span>
+            </div>
+          `;
+        } else {
+          const isLink = item.type === "link";
+          const labelLeft = isLink
+            ? "Link shortcut"
+            : item.isLocal
+            ? "Local file"
+            : "Virtual file";
+          const tagText = isLink ? "Link" : "File";
+          const icon = "📘"; // Book icon for files and links
+
+          card.innerHTML = `
+            <div class="card-header-row">
+              <div class="card-title">
+                <span class="icon">${icon}</span>
+                <span title="${item.name}">${item.name}</span>
+              </div>
+              <button class="share-btn" data-id="${item.id}" data-kind="${item.type}">Share</button>
+            </div>
+            <div class="card-meta">
+              <span>${labelLeft}</span>
+              <span class="tag-pill">${tagText}</span>
+            </div>
+          `;
+        }
+
+        wrapper.appendChild(card);
+      });
+
+      gridBody.innerHTML = "";
+      gridBody.appendChild(wrapper);
+    }
+
+    function ensureLibrarian(actionName) {
+      if (currentRole !== ROLE.LIBRARIAN) {
+        alert(`Only the librarian can ${actionName}.`);
+        return false;
+      }
+      return true;
+    }
+
+    function onNewFolder() {
+      if (!ensureLibrarian("create folders")) return;
+      const name = prompt("Enter new folder name:");
+      if (!name) return;
+      const folder = findFolderById(rootFolder, currentFolderId);
+      folder.children.push(createFolder(name));
+      saveState();
+      renderTree();
+      renderGrid();
+    }
+
+    function onRenameFolder() {
+      if (!ensureLibrarian("rename folders")) return;
+      if (currentFolderId === rootFolder.id) {
+        alert("Root folder name is fixed.");
+        return;
+      }
+      const folder = findFolderById(rootFolder, currentFolderId);
+      const newName = prompt("Enter new name for this folder:", folder.name);
+      if (!newName) return;
+      folder.name = newName;
+      saveState();
+      renderTree();
+      renderGrid();
+    }
+
+    function onDeleteFolder() {
+      if (!ensureLibrarian("delete folders")) return;
+      if (currentFolderId === rootFolder.id) {
+        alert("You cannot delete the root folder.");
+        return;
+      }
+      if (!confirm("Are you sure you want to delete this folder and all its contents?")) {
+        return;
+      }
+      const parent = findParentOfFolder(rootFolder, currentFolderId);
+      if (!parent) return;
+      parent.children = parent.children.filter((c) => c.id !== currentFolderId);
+      currentFolderId = rootFolder.id;
+      saveState();
+      renderTree();
+      renderGrid();
+    }
+
+    function guessFileType(name) {
+      const lower = name.toLowerCase();
+      if (lower.endsWith(".pdf")) return "pdf";
+      if (lower.endsWith(".ppt") || lower.endsWith(".pptx")) return "pptx";
+      if (lower.endsWith(".doc") || lower.endsWith(".docx")) return "docx";
+      if (lower.endsWith(".png")) return "png";
+      if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "jpeg";
+      return "file";
+    }
+
+    function onAddFileUpload() {
+      if (!ensureLibrarian("add local files")) return;
+      const input = document.getElementById("file-input");
+      input.value = "";
+      input.click();
+    }
+
+    function onFileInputChange(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const folder = findFolderById(rootFolder, currentFolderId);
+      files.forEach((file) => {
+        const typeGuess = guessFileType(file.name);
+        const blobUrl = URL.createObjectURL(file);
+        folder.children.push(createFile(file.name, typeGuess, true, blobUrl));
+      });
+      saveState();
+      renderGrid();
+    }
+
+    function onAddLink() {
+      if (!ensureLibrarian("add link shortcuts")) return;
+      const name = prompt('Enter link name (e.g. "CSE Notes Drive")');
+      if (!name) return;
+      const url = prompt('Enter URL (e.g. https://...)');
+      if (!url) return;
+      const folder = findFolderById(rootFolder, currentFolderId);
+      folder.children.push(createLink(name, url));
+      saveState();
+      renderGrid();
+    }
+
+    function onTreeClick(e) {
+      const item = e.target.closest(".tree-item");
+      if (!item) return;
+      const id = item.dataset.id;
+      if (!id) return;
+      currentFolderId = id;
+      saveState();
+      renderTree();
+      renderGrid();
+    }
+
+    function handleShare(id) {
+      const base = window.location.href.split("#")[0];
+      const shareUrl = `${base}#item-${id}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(shareUrl)
+          .then(() => {
+            alert("Sharable link copied to clipboard:\n" + shareUrl);
+          })
+          .catch(() => {
+            prompt("Sharable link (copy manually):", shareUrl);
+          });
+      } else {
+        prompt("Sharable link (copy manually):", shareUrl);
+      }
+    }
+
+    function onGridClick(e) {
+      const shareBtn = e.target.closest(".share-btn");
+      if (shareBtn) {
+        const id = shareBtn.dataset.id;
+        handleShare(id);
+        e.stopPropagation();
+        return;
+      }
+
+      const card = e.target.closest(".card");
+      if (!card) return;
+      const id = card.dataset.id;
+      const type = card.dataset.type;
+      const folder = findFolderById(rootFolder, currentFolderId);
+      if (!folder) return;
+
+      const item =
+        folder.children.find((c) => c.id === id) || (folder.id === id ? folder : null);
+      if (!item) return;
+
+      if (type === "folder") {
+        currentFolderId = item.id;
+        saveState();
+        renderTree();
+        renderGrid();
+      } else if (type === "file") {
+        if (item.isLocal && item.blobUrl) {
+          window.open(item.blobUrl, "_blank");
+        } else if (item.isLocal && !item.blobUrl) {
+          alert(
+            "This is a local file entry from a previous session.\nFor security, the browser cannot automatically reload the file after refresh.\n\nYou can re-upload it again using 'Add File'."
+          );
+        } else {
+          alert(
+            `Opening file: ${item.name}\n\n(This is a demo entry without a real file attached.)`
+          );
+        }
+      } else if (type === "link") {
+        if (item.url) {
+          window.open(item.url, "_blank");
+        } else {
+          alert("This link has no URL saved.");
+        }
+      }
+    }
+
+    function openItemFromHash() {
+      const hash = window.location.hash;
+      if (!hash.startsWith("#item-")) return;
+      const id = hash.replace("#item-", "");
+      const res = findItemAndParent(rootFolder, id, null);
+      if (!res) return;
+      const { item, parent } = res;
+
+      if (item.type === "folder") {
+        currentFolderId = item.id;
+      } else {
+        if (parent) currentFolderId = parent.id;
+      }
+
+      renderTree();
+      renderGrid();
+
+      setTimeout(() => {
+        const card = document.querySelector(`.card[data-id="${item.id}"]`);
+        if (card) {
+          card.classList.add("highlight");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => card.classList.remove("highlight"), 2000);
+        }
+      }, 50);
+    }
+
+    function initRoleOverlay() {
+      const overlay = document.getElementById("role-overlay");
+      const chooseLib = document.getElementById("choose-librarian");
+      const chooseStudent = document.getElementById("choose-student");
+      const passwordRow = document.getElementById("password-row");
+      const passwordInput = document.getElementById("password-input");
+      const confirmPassword = document.getElementById("confirm-password");
+      const passwordError = document.getElementById("password-error");
+
+      chooseLib.addEventListener("click", () => {
+        passwordRow.classList.add("active");
+        passwordInput.value = "";
+        passwordError.textContent = "";
+        passwordInput.focus();
+      });
+
+      function tryUnlock() {
+        const value = passwordInput.value.trim();
+        if (value === "654321") {
+          currentRole = ROLE.LIBRARIAN;
+          overlay.style.display = "none";
+          updateRoleUI();
+        } else {
+          passwordError.textContent = "Incorrect password. Please try again.";
+        }
+      }
+
+      confirmPassword.addEventListener("click", tryUnlock);
+
+      passwordInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          tryUnlock();
+        }
+      });
+
+      chooseStudent.addEventListener("click", () => {
+        currentRole = ROLE.STUDENT;
+        overlay.style.display = "none";
+        updateRoleUI();
+      });
+    }
+
+    function initDemoStructure() {
+      const semester1 = createFolder("Semester 1");
+      const physics = createFolder("Physics");
+      physics.children.push(createFile("Unit1_Notes.pdf", "pdf", false, null));
+      physics.children.push(
+        createFile("Numericals_Practice.docx", "docx", false, null)
+      );
+      const maths = createFolder("Mathematics");
+      maths.children.push(
+        createFile("Tutorial1_Solutions.pdf", "pdf", false, null)
+      );
+      semester1.children.push(physics, maths);
+
+      const semester2 = createFolder("Semester 2");
+      semester2.children.push(
+        createFile("Syllabus_Overview.pptx", "pptx", false, null)
+      );
+
+      rootFolder.children.push(semester1, semester2);
+    }
+
+    function initEvents() {
+      document
+        .getElementById("btn-new-folder")
+        .addEventListener("click", onNewFolder);
+      document
+        .getElementById("btn-rename-folder")
+        .addEventListener("click", onRenameFolder);
+      document
+        .getElementById("btn-delete-folder")
+        .addEventListener("click", onDeleteFolder);
+      document
+        .getElementById("btn-add-file")
+        .addEventListener("click", onAddFileUpload);
+      document
+        .getElementById("btn-add-link")
+        .addEventListener("click", onAddLink);
+      document
+        .getElementById("tree-root")
+        .addEventListener("click", onTreeClick);
+      document
+        .getElementById("grid-body")
+        .addEventListener("click", onGridClick);
+      document
+        .getElementById("file-input")
+        .addEventListener("change", onFileInputChange);
+    }
+
+    function init() {
+      const loaded = loadState();
+      if (!loaded) {
+        initDemoStructure();
+        saveState();
+      }
+      initRoleOverlay();
+      initEvents();
+      renderTree();
+      renderGrid();
+      updateRoleUI();
+      openItemFromHash();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
